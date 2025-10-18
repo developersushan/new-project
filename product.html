@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermaLift - טיפול מקצועי לעור הפנים</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #f8faf5 0%, #ffffff 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #2d5016 0%, #4a7c2a 100%);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e8f5e0 0%, #ffffff 100%);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            color: #2d5016;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-text .highlight {
+            color: #4a7c2a;
+            font-size: 28px;
+            margin: 15px 0;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #555;
+            margin: 15px 0;
+        }
+
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #d4e8cc 0%, #a8d893 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #2d5016;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .cta-btn {
+            background: linear-gradient(90deg, #2d5016 0%, #4a7c2a 100%);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 80, 22, 0.4);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            text-align: center;
+        }
+
+        .badge-icon {
+            width: 60px;
+            height: 60px;
+            background: #4a7c2a;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Doctor Section */
+        .doctor-section {
+            background: white;
+            padding: 60px 20px;
+        }
+
+        .doctor-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .doctor-img {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #e8f5e0 0%, #d4e8cc 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2d5016;
+        }
+
+        .doctor-text h2 {
+            font-size: 32px;
+            color: #2d5016;
+            margin-bottom: 20px;
+        }
+
+        .doctor-text p {
+            font-size: 16px;
+            color: #555;
+            margin: 10px 0;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: linear-gradient(135deg, #f8faf5 0%, #e8f5e0 100%);
+            padding: 60px 20px;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #2d5016;
+            margin-bottom: 50px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h3 {
+            color: #2d5016;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Comparison Table */
+        .comparison {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .comparison h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #2d5016;
+            margin-bottom: 40px;
+        }
+
+        .comparison-table {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-row:first-child {
+            background: #2d5016;
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-cell {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .check {
+            color: #4a7c2a;
+            font-size: 24px;
+        }
+
+        .cross {
+            color: #c44;
+            font-size: 24px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: linear-gradient(135deg, #e8f5e0 0%, #f8faf5 100%);
+            padding: 60px 20px;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #2d5016;
+            margin-bottom: 50px;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #4a7c2a;
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            background: #4a7c2a;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .price {
+            font-size: 48px;
+            color: #2d5016;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 24px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #2d5016;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            text-align: center;
+            color: #ffa500;
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: #f8faf5;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #d4e8cc 0%, #a8d893 100%);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2d5016;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d5016;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content,
+            .doctor-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-cell {
+                border-bottom: 1px solid #e0e0e0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            משלוח חינם לכל הארץ | אחריות 100% להחזר כספי | תמיכה 24/7
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>DermaLift</h1>
+                <p class="highlight">הפתרון המקצועי להצערת העור</p>
+                <p>טיפול מתקדם המשלב מרכיבים טבעיים לשיפור מרקם העור, הפחתת קמטים והענקת מראה צעיר וזוהר</p>
+                <p>✓ תוצאות נראות תוך 14 ימים<br>
+                   ✓ מאושר דרמטולוגית<br>
+                   ✓ 100% טבעי וללא תופעות לוואי</p>
+                <button class="cta-btn">הזמן עכשיו במבצע מיוחד!</button>
+            </div>
+            <div class="hero-images">
+                <div class="product-img">תמונת מוצר 1</div>
+                <div class="product-img">תמונת מוצר 2</div>
+                <div class="product-img">תמונת מוצר 3</div>
+                <div class="product-img">תמונת מוצר 4</div>
+            </div>
+        </div>
+
+        <div class="trust-badges">
+            <div class="badge">
+                <div class="badge-icon">🏆</div>
+                <p>מאושר FDA</p>
+            </div>
+            <div class="badge">
+                <div class="badge-icon">✓</div>
+                <p>100% טבעי</p>
+            </div>
+            <div class="badge">
+                <div class="badge-icon">🚚</div>
+                <p>משלוח מהיר</p>
+            </div>
+            <div class="badge">
+                <div class="badge-icon">💚</div>
+                <p>ללא ניסויים בבעלי חיים</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="doctor-section">
+        <div class="doctor-content">
+            <div class="doctor-img">תמונת רופאה</div>
+            <div class="doctor-text">
+                <h2>המלצת מומחים מובילים</h2>
+                <p><strong>ד"ר שרה כהן, רופאת עור מומחית</strong></p>
+                <p>"לאחר שנים של עבודה עם מטופלים, אני ממליצה בחום על DermaLift. המרכיבים הטבעיים והמתקדמים של המוצר מספקים תוצאות מרשימות ללא צורך בהליכים פולשניים."</p>
+                <p>"המוצר מתאים לכל סוגי העור ומספק תוצאות נראות לעין תוך זמן קצר. אני רואה שינוי משמעותי במטופלים שלי."</p>
+                <button class="cta-btn">גלה את הסוד להצערת העור</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <h2>היתרונות שלנו</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🌿</div>
+                <h3>מרכיבים טבעיים</h3>
+                <p>נוסחה ייחודית המשלבת תמציות צמחים, ויטמינים ומינרלים טבעיים לתוצאות מיטביות</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3>תוצאות מהירות</h3>
+                <p>שיפור נראה לעין במרקם העור וירידה בקמטים תוך שבועיים בלבד</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💧</div>
+                <h3>לחות עמוקה</h3>
+                <p>הזנה אינטנסיבית של העור משכבותיו העמוקות ביותר</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🛡️</div>
+                <h3>הגנה מפני הזדקנות</h3>
+                <p>מגן על העור מפני נזקים סביבתיים ומאט את תהליך ההזדקנות</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison">
+        <h2>השוואה: DermaLift מול תחליפים</h2>
+        <div class="comparison-table">
+            <div class="comparison-row">
+                <div class="comparison-cell">תכונה</div>
+                <div class="comparison-cell">תחליפים</div>
+                <div class="comparison-cell">DermaLift</div>
+            </div>
+            <div class="comparison-row">
+                <div class="comparison-cell">מרכיבים טבעיים 100%</div>
+                <div class="comparison-cell"><span class="cross">✗</span></div>
+                <div class="comparison-cell"><span class="check">✓</span></div>
+            </div>
+            <div class="comparison-row">
+                <div class="comparison-cell">תוצאות תוך 14 ימים</div>
+                <div class="comparison-cell"><span class="cross">✗</span></div>
+                <div class="comparison-cell"><span class="check">✓</span></div>
+            </div>
+            <div class="comparison-row">
+                <div class="comparison-cell">מאושר דרמטולוגית</div>
+                <div class="comparison-cell"><span class="cross">✗</span></div>
+                <div class="comparison-cell"><span class="check">✓</span></div>
+            </div>
+            <div class="comparison-row">
+                <div class="comparison-cell">ללא תופעות לוואי</div>
+                <div class="comparison-cell"><span class="cross">✗</span></div>
+                <div class="comparison-cell"><span class="check">✓</span></div>
+            </div>
+            <div class="comparison-row">
+                <div class="comparison-cell">אחריות להחזר כספי</div>
+                <div class="comparison-cell"><span class="cross">✗</span></div>
+                <div class="comparison-cell"><span class="check">✓</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <h2>מבצעים מיוחדים - זמן מוגבל!</h2>
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <div class="pricing-badge">חבילה בודדת</div>
+                <div class="price">₹119</div>
+                <div class="old-price">₹179</div>
+                <p>1 בקבוק DermaLift</p>
+                <p>אספקה לחודש אחד</p>
+                <button class="cta-btn">הזמן עכשיו</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-badge">🔥 הכי פופולרי</div>
+                <div class="price">₹199</div>
+                <div class="old-price">₹357</div>
+                <p>2 בקבוקים DermaLift</p>
+                <p>אספקה ל-2 חודשים</p>
+                <p><strong>חסכון של 33%</strong></p>
+                <button class="cta-btn">הזמן עכשיו</button>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-badge">ערך מקסימלי</div>
+                <div class="price">₹279</div>
+                <div class="old-price">₹537</div>
+                <p>3 בקבוקים DermaLift</p>
+                <p>אספקה ל-3 חודשים</p>
+                <p><strong>חסכון של 48%</strong></p>
+                <button class="cta-btn">הזמן עכשיו</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2>מה הלקוחות שלנו אומרים</h2>
+        <div class="stars">★★★★★</div>
+        <p style="text-align: center; margin-bottom: 40px;">דירוג ממוצע של 4.9 מתוך 5 כוכבים מ-15,000+ לקוחות מרוצים</p>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-img">לפני/אחרי 1</div>
+                <p><strong>רונית, 45</strong></p>
+                <p>"לא האמנתי שמשהו באמת יעזור עד שניסיתי את DermaLift. תוך שבועיים הקמטים סביב העיניים נעלמו כמעט לגמרי. מדהים!"</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-img">לפני/אחרי 2</div>
+                <p><strong>דנה, 52</strong></p>
+                <p>"השתמשתי במוצרים יקרים במשך שנים ללא תוצאות. DermaLift שינה את העור שלי תוך חודש. אני נראית צעירה ב-10 שנים!"</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-img">לפני/אחרי 3</div>
+                <p><strong>מיכל, 38</strong></p>
+                <p>"המוצר הטוב ביותר שניסיתי אי פעם. העור שלי רך, גמיש וזוהר. קיבלתי המון מחמאות מחברות ומשפחה!"</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero" style="padding: 40px 20px;">
+        <h2 style="font-size: 32px; color: #2d5016; margin-bottom: 20px;">מוכנים לשנות את העור שלכם?</h2>
+        <p style="font-size: 18px; margin-bottom: 30px;">הצטרפו ל-50,000+ לקוחות מרוצים והזמינו עוד היום!</p>
+        <button class="cta-btn">קבל 50% הנחה עכשיו - מבצע זמן מוגבל!</button>
+        <p style="margin-top: 20px; color: #666;">✓ משלוח חינם ✓ אחריות להחזר כספי ✓ תשלום מאובטח</p>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">אודות</a>
+                <a href="#">מדיניות פרטיות</a>
+                <a href="#">תנאי שימוש</a>
+                <a href="#">צור קשר</a>
+                <a href="#">משלוחים והחזרות</a>
+            </div>
+            <p>© 2025 DermaLift. כל הזכויות שמורות.</p>
+            <p style="margin-top: 15px; font-size: 12px;">אזהרה: תוצאות עשויות להשתנות מאדם לאדם. יש להתייעץ עם רופא לפני שימוש במוצר.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מוצר טיפוח עור</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        .section {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .product-hero {
+            background: linear-gradient(180deg, #e8f5e9 0%, #fff 100%);
+            padding: 30px 20px;
+        }
+
+        .product-image {
+            max-width: 300px;
+            margin: 20px auto;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+        }
+
+        h1 {
+            color: #2e7d32;
+            font-size: 24px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 20px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        h3 {
+            color: #555;
+            font-size: 18px;
+            margin: 15px 0;
+        }
+
+        p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 15px 0;
+            text-align: justify;
+            padding: 0 20px;
+        }
+
+        .before-after {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .before-after img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .feature-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .feature-card img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #4CAF50 0%, #2e7d32 100%);
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 20px 0;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+
+        .testimonial {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            border-right: 4px solid #4CAF50;
+        }
+
+        .testimonial img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .doctor-section {
+            background: #e3f2fd;
+            padding: 30px 20px;
+        }
+
+        .doctor-section img {
+            width: 150px;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .ingredients-list {
+            background: #fff9c4;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+        }
+
+        .ingredients-list ul {
+            list-style: none;
+            text-align: right;
+            padding: 0 40px;
+        }
+
+        .ingredients-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .ingredients-list li:before {
+            content: "✓ ";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .guarantee-badge {
+            background: #fff3e0;
+            padding: 30px;
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid #ff9800;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #4CAF50 0%, #2e7d32 100%);
+            color: white;
+            padding: 40px 20px;
+            margin: 30px 0;
+        }
+
+        .price-section .old-price {
+            text-decoration: line-through;
+            font-size: 24px;
+            opacity: 0.7;
+        }
+
+        .price-section .new-price {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .footer-section {
+            background: #f5f5f5;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        .expert-profiles {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .expert-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .expert-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .expert-info {
+            text-align: right;
+            flex: 1;
+        }
+
+        .expert-name {
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .expert-title {
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .before-after {
+                flex-direction: column;
+            }
+            
+            .before-after img {
+                width: 80%;
+            }
+
+            .expert-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .expert-info {
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="section product-hero">
+            <div class="product-image">
+                <img src="https://via.placeholder.com/300x400/4CAF50/ffffff?text=Product+Image" alt="Product">
+            </div>
+            <h1>הפתרון המהפכני לעור צעיר ומטופח</h1>
+            <p>גלה את הסוד לעור קורן וחלק ללא קמטים. הנוסחה המתקדמת שלנו משלבת מרכיבים טבעיים ביותר.</p>
+        </div>
+
+        <!-- Before/After Section -->
+        <div class="section">
+            <h2>תוצאות מדהימות תוך שבועות ספורים</h2>
+            <div class="before-after">
+                <div>
+                    <img src="https://via.placeholder.com/200x250/ddd/666?text=Before" alt="לפני">
+                    <p><strong>לפני</strong></p>
+                </div>
+                <div>
+                    <img src="https://via.placeholder.com/200x250/4CAF50/fff?text=After" alt="אחרי">
+                    <p><strong>אחרי</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem Section -->
+        <div class="section">
+            <h2>הבעיות שאתם מתמודדים איתן</h2>
+            <p>קמטים, קווי הבעה, עור מתוח ולא אחיד - כל אלה הם סימני ההזדקנות שמציקים לנו. רבים מאיתנו מנסים מוצרים שונים ללא הצלחה אמיתית.</p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="feature-grid">
+            <div class="feature-card">
+                <img src="https://via.placeholder.com/300x200/e8f5e9/2e7d32?text=Feature+1" alt="תכונה 1">
+                <h3>הפחתת קמטים</h3>
+                <p>נוסחה מתקדמת להחלקת קמטים וקווי הבעה</p>
+            </div>
+            <div class="feature-card">
+                <img src="https://via.placeholder.com/300x200/e8f5e9/2e7d32?text=Feature+2" alt="תכונה 2">
+                <h3>לחות עמוקה</h3>
+                <p>שומר על העור לח ורענן לאורך כל היום</p>
+            </div>
+            <div class="feature-card">
+                <img src="https://via.placeholder.com/300x200/e8f5e9/2e7d32?text=Feature+3" alt="תכונה 3">
+                <h3>מרכיבים טבעיים</h3>
+                <p>100% מרכיבים טבעיים ללא כימיקלים מזיקים</p>
+            </div>
+            <div class="feature-card">
+                <img src="https://via.placeholder.com/300x200/e8f5e9/2e7d32?text=Feature+4" alt="תכונה 4">
+                <h3>תוצאות מהירות</h3>
+                <p>שיפור ניכר תוך 2-3 שבועות בלבד</p>
+            </div>
+        </div>
+
+        <!-- Doctor Section -->
+        <div class="section doctor-section">
+            <img src="https://via.placeholder.com/150x150/2196F3/fff?text=Doctor" alt="רופא">
+            <h2>מומלץ על ידי רופאי עור מובילים</h2>
+            <p>"כרופא עור עם ניסיון של למעלה מ-20 שנה, אני ממליץ בחום על מוצר זה. התוצאות שאני רואה אצל המטופלים שלי מדהימות."</p>
+            <p><strong>ד"ר יוסף כהן, רופא עור מומחה</strong></p>
+        </div>
+
+        <!-- Ingredients Section -->
+        <div class="section">
+            <h2>מרכיבים פעילים</h2>
+            <div class="ingredients-list">
+                <ul>
+                    <li>חומצה היאלורונית לחות עמוקה</li>
+                    <li>ויטמין C לעור זוהר</li>
+                    <li>רטינול להפחתת קמטים</li>
+                    <li>קולגן לעור מוצק ואלסטי</li>
+                    <li>תמציות צמחים טבעיים</li>
+                    <li>נוגדי חמצון עוצמתיים</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="section">
+            <h2>לקוחות מרוצים משתפים</h2>
+            
+            <div class="testimonial">
+                <img src="https://via.placeholder.com/80x80/FF9800/fff?text=S" alt="שרה">
+                <p><strong>שרה, בת 45</strong></p>
+                <p>"לא האמנתי שזה יעבוד, אבל אחרי 3 שבועות הקמטים שלי נעלמו כמעט לגמרי! אני נראית 10 שנים צעירה יותר."</p>
+            </div>
+
+            <div class="testimonial">
+                <img src="https://via.placeholder.com/80x80/2196F3/fff?text=R" alt="רחל">
+                <p><strong>רחל, בת 52</strong></p>
+                <p>"המוצר הזה שינה את חיי. העור שלי נראה מטופח, חלק ואחיד. כולם שואלים אותי מה הסוד!"</p>
+            </div>
+
+            <div class="testimonial">
+                <img src="https://via.placeholder.com/80x80/4CAF50/fff?text=M" alt="מרים">
+                <p><strong>מרים, בת 38</strong></p>
+                <p>"השקעתי הרבה כסף על טיפולים יקרים, אבל שום דבר לא עבד כמו המוצר הזה. פשוט מדהים!"</p>
+            </div>
+        </div>
+
+        <!-- Guarantee Section -->
+        <div class="section">
+            <h2>אחריות להחזר כספי</h2>
+            <div class="guarantee-badge">
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: bold;">30</div>
+                    <div>ימים</div>
+                    <div>אחריות מלאה</div>
+                </div>
+            </div>
+            <p>אנחנו כל כך בטוחים שתאהבו את המוצר שאנחנו מציעים 30 יום להחזר כספי מלא ללא שאלות!</p>
+        </div>
+
+        <!-- Price Section -->
+        <div class="price-section">
+            <h2>מבצע מיוחד - לזמן מוגבל בלבד!</h2>
+            <div class="old-price">₪299</div>
+            <div class="new-price">₪149</div>
+            <p style="color: white; font-size: 18px;">חסכו 50% עכשיו!</p>
+            <a href="#" class="cta-button" style="background: white; color: #2e7d32;">הזמינו עכשיו</a>
+        </div>
+
+        <!-- How to Use Section -->
+        <div class="section">
+            <h2>אופן השימוש</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <img src="https://via.placeholder.com/300x200/e3f2fd/1976d2?text=Step+1" alt="שלב 1">
+                    <h3>שלב 1</h3>
+                    <p>נקו את הפנים היטב במים פושרים</p>
+                </div>
+                <div class="feature-card">
+                    <img src="https://via.placeholder.com/300x200/e3f2fd/1976d2?text=Step+2" alt="שלב 2">
+                    <h3>שלב 2</h3>
+                    <p>מרחו כמות קטנה על הפנים והצוואר</p>
+                </div>
+                <div class="feature-card">
+                    <img src="https://via.placeholder.com/300x200/e3f2fd/1976d2?text=Step+3" alt="שלב 3">
+                    <h3>שלב 3</h3>
+                    <p>עסו בתנועות עגולות עד לספיגה מלאה</p>
+                </div>
+                <div class="feature-card">
+                    <img src="https://via.placeholder.com/300x200/e3f2fd/1976d2?text=Step+4" alt="שלב 4">
+                    <h3>שלב 4</h3>
+                    <p>השתמשו פעמיים ביום - בוקר וערב</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="section" style="background: linear-gradient(135deg, #4CAF50 0%, #2e7d32 100%); color: white;">
+            <h2 style="color: white;">אל תפספסו את המבצע המיוחד!</h2>
+            <p style="color: white; font-size: 16px;">רק 47 יחידות נותרו במלאי</p>
+            <a href="#" class="cta-button" style="background: white; color: #2e7d32;">קנו עכשיו במחיר מבצע</a>
+        </div>
+
+        <!-- Expert Profiles -->
+        <div class="footer-section">
+            <h2>המומחים שלנו</h2>
+            <div class="expert-profiles">
+                <div class="expert-card">
+                    <img src="https://via.placeholder.com/80x80/FF5722/fff?text=A" alt="מומחה 1">
+                    <div class="expert-info">
+                        <div class="expert-name">ד"ר אנה לוי</div>
+                        <div class="expert-title">רופאת עור ואסתטיקה רפואית, 15 שנות ניסיון</div>
+                    </div>
+                </div>
+                
+                <div class="expert-card">
+                    <img src="https://via.placeholder.com/80x80/9C27B0/fff?text=D" alt="מומחה 2">
+                    <div class="expert-info">
+                        <div class="expert-name">ד"ר דוד שמואל</div>
+                        <div class="expert-title">מומחה לדרמטולוגיה קוסמטית</div>
+                    </div>
+                </div>
+                
+                <div class="expert-card">
+                    <img src="https://via.placeholder.com/80x80/00BCD4/fff?text=M" alt="מומחה 3">
+                    <div class="expert-info">
+                        <div class="expert-name">מיכל רוזנברג</div>
+                        <div class="expert-title">קוסמטיקאית מוסמכת ויועצת טיפוח</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="section" style="background: #333; color: white; padding: 30px 20px;">
+            <p style="color: white;">© 2025 כל הזכויות שמורות</p>
+            <p style="color: white; font-size: 12px;">תנאי שימוש | מדיניות פרטיות | יצירת קשר</p>
+        </div>
+    </div>
+</body>
+</html>
