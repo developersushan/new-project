@@ -1,487 +1,444 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מוצר טיפוח עור</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            line-height: 1.6;
-            background: #fff;
-        }
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>בלוג הבריאות ד"ר רוזנפלד</title>
+        <link rel="stylesheet" href="home.css">
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-        }
+    </head>
 
-        .section {
-            text-align: center;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .product-hero {
-            background: linear-gradient(180deg, #e8f5e9 0%, #fff 100%);
-            padding: 30px 20px;
-        }
-
-        .product-image {
-            max-width: 300px;
-            margin: 20px auto;
-        }
-
-        .product-image img {
-            width: 100%;
-            height: auto;
-        }
-
-        h1 {
-            color: #2e7d32;
-            font-size: 24px;
-            margin: 20px 0;
-            font-weight: bold;
-        }
-
-        h2 {
-            color: #333;
-            font-size: 20px;
-            margin: 20px 0;
-            font-weight: bold;
-        }
-
-        h3 {
-            color: #555;
-            font-size: 18px;
-            margin: 15px 0;
-        }
-
-        p {
-            color: #666;
-            font-size: 14px;
-            line-height: 1.8;
-            margin: 15px 0;
-            text-align: justify;
-            padding: 0 20px;
-        }
-
-        .before-after {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            margin: 30px 0;
-            flex-wrap: wrap;
-        }
-
-        .before-after img {
-            width: 200px;
-            height: auto;
-            border-radius: 10px;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            padding: 20px;
-        }
-
-        .feature-card {
-            background: #f9f9f9;
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .feature-card img {
-            width: 100%;
-            max-width: 300px;
-            height: auto;
-            margin-bottom: 15px;
-            border-radius: 8px;
-        }
-
-        .cta-button {
-            background: linear-gradient(135deg, #4CAF50 0%, #2e7d32 100%);
-            color: white;
-            padding: 15px 40px;
-            font-size: 18px;
-            border: none;
-            border-radius: 30px;
-            cursor: pointer;
-            margin: 20px 0;
-            display: inline-block;
-            text-decoration: none;
-            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
-            transition: transform 0.3s;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
-        }
-
-        .testimonial {
-            background: #f5f5f5;
-            padding: 20px;
-            margin: 20px;
-            border-radius: 10px;
-            border-right: 4px solid #4CAF50;
-        }
-
-        .testimonial img {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            margin-bottom: 10px;
-        }
-
-        .doctor-section {
-            background: #e3f2fd;
-            padding: 30px 20px;
-        }
-
-        .doctor-section img {
-            width: 150px;
-            height: auto;
-            margin: 20px auto;
-            display: block;
-        }
-
-        .ingredients-list {
-            background: #fff9c4;
-            padding: 20px;
-            margin: 20px;
-            border-radius: 10px;
-        }
-
-        .ingredients-list ul {
-            list-style: none;
-            text-align: right;
-            padding: 0 40px;
-        }
-
-        .ingredients-list li {
-            padding: 8px 0;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .ingredients-list li:before {
-            content: "✓ ";
-            color: #4CAF50;
-            font-weight: bold;
-            margin-left: 10px;
-        }
-
-        .guarantee-badge {
-            background: #fff3e0;
-            padding: 30px;
-            border-radius: 50%;
-            width: 200px;
-            height: 200px;
-            margin: 30px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 5px solid #ff9800;
-        }
-
-        .price-section {
-            background: linear-gradient(135deg, #4CAF50 0%, #2e7d32 100%);
-            color: white;
-            padding: 40px 20px;
-            margin: 30px 0;
-        }
-
-        .price-section .old-price {
-            text-decoration: line-through;
-            font-size: 24px;
-            opacity: 0.7;
-        }
-
-        .price-section .new-price {
-            font-size: 48px;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        .footer-section {
-            background: #f5f5f5;
-            padding: 40px 20px;
-            margin-top: 40px;
-        }
-
-        .expert-profiles {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            padding: 20px;
-        }
-
-        .expert-card {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .expert-card img {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .expert-info {
-            text-align: right;
-            flex: 1;
-        }
-
-        .expert-name {
-            font-weight: bold;
-            color: #2e7d32;
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
-
-        .expert-title {
-            color: #666;
-            font-size: 13px;
-        }
-
-        @media (max-width: 768px) {
-            .before-after {
-                flex-direction: column;
-            }
-            
-            .before-after img {
-                width: 80%;
-            }
-
-            .expert-card {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .expert-info {
-                text-align: center;
-            }
-
-            h1 {
-                font-size: 20px;
-            }
-
-            h2 {
-                font-size: 18px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <!-- Hero Section -->
-        <div class="section product-hero">
-            <div class="product-image">
-                <img src="https://via.placeholder.com/300x400/4CAF50/ffffff?text=Product+Image" alt="Product">
-            </div>
-            <h1>הפתרון המהפכני לעור צעיר ומטופח</h1>
-            <p>גלה את הסוד לעור קורן וחלק ללא קמטים. הנוסחה המתקדמת שלנו משלבת מרכיבים טבעיים ביותר.</p>
-        </div>
-
-        <!-- Before/After Section -->
-        <div class="section">
-            <h2>תוצאות מדהימות תוך שבועות ספורים</h2>
-            <div class="before-after">
-                <div>
-                    <img src="https://via.placeholder.com/200x250/ddd/666?text=Before" alt="לפני">
-                    <p><strong>לפני</strong></p>
+    <body>
+        <main class="main-header">
+            <header class="header-container">
+                <div class="logo">
+                    <h1>בלוג הבריאות<br>ד"ר רוזנפלד</h1>
+                    <svg class="logo-icon" viewBox="0 0 50 50">
+                        <path d="M25 5 L15 25 L25 45 L35 25 Z" fill="#2c5f2d" />
+                    </svg>
                 </div>
-                <div>
-                    <img src="https://via.placeholder.com/200x250/4CAF50/fff?text=After" alt="אחרי">
-                    <p><strong>אחרי</strong></p>
+                <div class="menu-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </div>
-            </div>
+
+            </header>
+        </main>
+
+
+        <div class="breadcrumb header-container">
+            דף הבית > בריאות > תכנים והקדמטים מעור
         </div>
 
-        <!-- Problem Section -->
-        <div class="section">
-            <h2>הבעיות שאתם מתמודדים איתן</h2>
-            <p>קמטים, קווי הבעה, עור מתוח ולא אחיד - כל אלה הם סימני ההזדקנות שמציקים לנו. רבים מאיתנו מנסים מוצרים שונים ללא הצלחה אמיתית.</p>
-        </div>
-
-        <!-- Features Grid -->
-        <div class="feature-grid">
-            <div class="feature-card">
-                <img src="https://via.placeholder.com/300x200/e8f5e9/2e7d32?text=Feature+1" alt="תכונה 1">
-                <h3>הפחתת קמטים</h3>
-                <p>נוסחה מתקדמת להחלקת קמטים וקווי הבעה</p>
-            </div>
-            <div class="feature-card">
-                <img src="https://via.placeholder.com/300x200/e8f5e9/2e7d32?text=Feature+2" alt="תכונה 2">
-                <h3>לחות עמוקה</h3>
-                <p>שומר על העור לח ורענן לאורך כל היום</p>
-            </div>
-            <div class="feature-card">
-                <img src="https://via.placeholder.com/300x200/e8f5e9/2e7d32?text=Feature+3" alt="תכונה 3">
-                <h3>מרכיבים טבעיים</h3>
-                <p>100% מרכיבים טבעיים ללא כימיקלים מזיקים</p>
-            </div>
-            <div class="feature-card">
-                <img src="https://via.placeholder.com/300x200/e8f5e9/2e7d32?text=Feature+4" alt="תכונה 4">
-                <h3>תוצאות מהירות</h3>
-                <p>שיפור ניכר תוך 2-3 שבועות בלבד</p>
-            </div>
-        </div>
-
-        <!-- Doctor Section -->
-        <div class="section doctor-section">
-            <img src="https://via.placeholder.com/150x150/2196F3/fff?text=Doctor" alt="רופא">
-            <h2>מומלץ על ידי רופאי עור מובילים</h2>
-            <p>"כרופא עור עם ניסיון של למעלה מ-20 שנה, אני ממליץ בחום על מוצר זה. התוצאות שאני רואה אצל המטופלים שלי מדהימות."</p>
-            <p><strong>ד"ר יוסף כהן, רופא עור מומחה</strong></p>
-        </div>
-
-        <!-- Ingredients Section -->
-        <div class="section">
-            <h2>מרכיבים פעילים</h2>
-            <div class="ingredients-list">
-                <ul>
-                    <li>חומצה היאלורונית לחות עמוקה</li>
-                    <li>ויטמין C לעור זוהר</li>
-                    <li>רטינול להפחתת קמטים</li>
-                    <li>קולגן לעור מוצק ואלסטי</li>
-                    <li>תמציות צמחים טבעיים</li>
-                    <li>נוגדי חמצון עוצמתיים</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Testimonials -->
-        <div class="section">
-            <h2>לקוחות מרוצים משתפים</h2>
-            
-            <div class="testimonial">
-                <img src="https://via.placeholder.com/80x80/FF9800/fff?text=S" alt="שרה">
-                <p><strong>שרה, בת 45</strong></p>
-                <p>"לא האמנתי שזה יעבוד, אבל אחרי 3 שבועות הקמטים שלי נעלמו כמעט לגמרי! אני נראית 10 שנים צעירה יותר."</p>
-            </div>
-
-            <div class="testimonial">
-                <img src="https://via.placeholder.com/80x80/2196F3/fff?text=R" alt="רחל">
-                <p><strong>רחל, בת 52</strong></p>
-                <p>"המוצר הזה שינה את חיי. העור שלי נראה מטופח, חלק ואחיד. כולם שואלים אותי מה הסוד!"</p>
-            </div>
-
-            <div class="testimonial">
-                <img src="https://via.placeholder.com/80x80/4CAF50/fff?text=M" alt="מרים">
-                <p><strong>מרים, בת 38</strong></p>
-                <p>"השקעתי הרבה כסף על טיפולים יקרים, אבל שום דבר לא עבד כמו המוצר הזה. פשוט מדהים!"</p>
-            </div>
-        </div>
-
-        <!-- Guarantee Section -->
-        <div class="section">
-            <h2>אחריות להחזר כספי</h2>
-            <div class="guarantee-badge">
-                <div style="text-align: center;">
-                    <div style="font-size: 48px; font-weight: bold;">30</div>
-                    <div>ימים</div>
-                    <div>אחריות מלאה</div>
+        <div class="container">
+            <aside class="sidebar">
+                <div class="trustpilot">
+                    <h3>מומלץ:</h3>
+                    <div class="trustpilot-logo">★ Trustpilot</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="rating">4.8 ⓘ</div>
+                    <div class="review-count">מבוסס על 3,374 ביקורת</div>
+                    <div style="margin-top: 10px; color: #00b67a; font-size: 12px;">● מצוין במיוחד</div>
                 </div>
-            </div>
-            <p>אנחנו כל כך בטוחים שתאהבו את המוצר שאנחנו מציעים 30 יום להחזר כספי מלא ללא שאלות!</p>
-        </div>
 
-        <!-- Price Section -->
-        <div class="price-section">
-            <h2>מבצע מיוחד - לזמן מוגבל בלבד!</h2>
-            <div class="old-price">₪299</div>
-            <div class="new-price">₪149</div>
-            <p style="color: white; font-size: 18px;">חסכו 50% עכשיו!</p>
-            <a href="#" class="cta-button" style="background: white; color: #2e7d32;">הזמינו עכשיו</a>
-        </div>
+                <div class="product-info">
+                    <h4>סוף סוף עור חלק כמו<br>תינוק</h4>
+                    <p style="font-size: 14px; color: #666; margin: 10px 0;">כמו שמתמיר וצעירתי</p>
 
-        <!-- How to Use Section -->
-        <div class="section">
-            <h2>אופן השימוש</h2>
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <img src="https://via.placeholder.com/300x200/e3f2fd/1976d2?text=Step+1" alt="שלב 1">
-                    <h3>שלב 1</h3>
-                    <p>נקו את הפנים היטב במים פושרים</p>
-                </div>
-                <div class="feature-card">
-                    <img src="https://via.placeholder.com/300x200/e3f2fd/1976d2?text=Step+2" alt="שלב 2">
-                    <h3>שלב 2</h3>
-                    <p>מרחו כמות קטנה על הפנים והצוואר</p>
-                </div>
-                <div class="feature-card">
-                    <img src="https://via.placeholder.com/300x200/e3f2fd/1976d2?text=Step+3" alt="שלב 3">
-                    <h3>שלב 3</h3>
-                    <p>עסו בתנועות עגולות עד לספיגה מלאה</p>
-                </div>
-                <div class="feature-card">
-                    <img src="https://via.placeholder.com/300x200/e3f2fd/1976d2?text=Step+4" alt="שלב 4">
-                    <h3>שלב 4</h3>
-                    <p>השתמשו פעמיים ביום - בוקר וערב</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Final CTA -->
-        <div class="section" style="background: linear-gradient(135deg, #4CAF50 0%, #2e7d32 100%); color: white;">
-            <h2 style="color: white;">אל תפספסו את המבצע המיוחד!</h2>
-            <p style="color: white; font-size: 16px;">רק 47 יחידות נותרו במלאי</p>
-            <a href="#" class="cta-button" style="background: white; color: #2e7d32;">קנו עכשיו במחיר מבצע</a>
-        </div>
-
-        <!-- Expert Profiles -->
-        <div class="footer-section">
-            <h2>המומחים שלנו</h2>
-            <div class="expert-profiles">
-                <div class="expert-card">
-                    <img src="https://via.placeholder.com/80x80/FF5722/fff?text=A" alt="מומחה 1">
-                    <div class="expert-info">
-                        <div class="expert-name">ד"ר אנה לוי</div>
-                        <div class="expert-title">רופאת עור ואסתטיקה רפואית, 15 שנות ניסיון</div>
+                    <div class="product-image">
+                        <div
+                            style="width: 120px; height: 180px; background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                            בוטוקס
+                        </div>
+                        <div
+                            style="width: 120px; height: 180px; background: linear-gradient(135deg, #f0f0f0 0%, #ffffff 100%); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #666; font-weight: bold; border: 1px solid #ddd;">
+                            בוטוקס
+                        </div>
                     </div>
                 </div>
-                
-                <div class="expert-card">
-                    <img src="https://via.placeholder.com/80x80/9C27B0/fff?text=D" alt="מומחה 2">
-                    <div class="expert-info">
-                        <div class="expert-name">ד"ר דוד שמואל</div>
-                        <div class="expert-title">מומחה לדרמטולוגיה קוסמטית</div>
+
+                <button class="cta-button">בדקי זמינות</button>
+            </aside>
+
+            <main class="article">
+                <div class="article-header">
+                    <h2>תגליית מהפכנית משאירה את הדרמטולוגים לדא מילים:<br>קמטים נעלמים בתוך 15 שעות עם הסרום הזה!</h2>
+                    <div class="article-meta">
+                        <div class="author-image"></div>
+                        <span>ביאורתת אסמודה חיים האה אלרה רלוי | עיני</span>
+                        <span>11:38 | 17.07.2024</span>
                     </div>
                 </div>
-                
-                <div class="expert-card">
-                    <img src="https://via.placeholder.com/80x80/00BCD4/fff?text=M" alt="מומחה 3">
-                    <div class="expert-info">
-                        <div class="expert-name">מיכל רוזנברג</div>
-                        <div class="expert-title">קוסמטיקאית מוסמכת ויועצת טיפוח</div>
+
+                <img src="//img.funnelish.com/19705/388142/1729436298-1724408853-Dermalift%2520-%2520IL%2520.gif"
+                    alt="תמונה ראשית" class="main-image">
+
+                <div class="article-content">
+                    <p>"תשאנו את הגבתי אפשרי", <span class="highlight">פותחת נצינת התנועת הגדעול <a href="#"
+                                class="product-link">DermaLift™</a></span>. "היא זקוקה, כי 98% מהקמטים נסבר לעניינים
+                        מוזלקים לדא הודקות בוטוליניום טוקסין, דבר שפבעם לא היה מתקבל על הדעת. היום זה הפך לצאחיות -
+                        והמטפורווחה של אשה רבת כל פירושלים, 15 שעות לאחר מריחת הסרום של <a href="#"
+                            class="product-link">DermaLift™</a>, פניה והגלה יראיתית</p>
+                </div>
+
+                <div class="article-header">
+                    <h2>תגליית מהפכנית משאירה את הדרמטולוגים לדא מילים:<br>קמטים נעלמים בתוך 15 שעות עם הסרום הזה!</h2>
+                    <div class="article-meta">
+                        <div class="author-image"></div>
+                        <span>ביאורתת אסמודה חיים האה אלרה רלוי | עיני</span>
+                        <span>11:38 | 17.07.2024</span>
                     </div>
                 </div>
-            </div>
+
+                <img src="https://img.funnelish.com/47440/418501/1724397112-1721218286-3.jpeg" alt="תמונה ראשית"
+                    class="main-image">
+
+                <div class="article-content">
+                    <p>"תשאנו את הגבתי אפשרי", <span class="highlight">פותחת נצינת התנועת הגדעול <a href="#"
+                                class="product-link">DermaLift™</a></span>. "היא זקוקה, כי 98% מהקמטים נסבר לעניינים
+                        מוזלקים לדא הודקות בוטוליניום טוקסין, דבר שפבעם לא היה מתקבל על הדעת. היום זה הפך לצאחיות -
+                        והמטפורווחה של אשה רבת כל פירושלים, 15 שעות לאחר מריחת הסרום של <a href="#"
+                            class="product-link">DermaLift™</a>, פניה והגלה יראיתית</p>
+                </div>
+
+                <div class="comparison-section">
+                    <p class="intro-text">פז חוורשים מי תחקר מועבדת אנסטטיק. 117 חדרסם פעילים עונבדצ בפורמולות ובתהסם
+                        שנים. צוות של 5 מתכחות בנסעות עור הקוסמטיקה פותח את הסרום הצפי-אינו-חזר שכבר נדה לשבחים במעשיחר
+                        ב-פקסברק נחיל", המאלה הקסמים, מיצמה קדוש ולפני שור אז 5 שנות בלבד.</p>
+
+                    <p class="intro-text">היום מו גופשהא מבחרדת נמצא שוח בחתזת האם אני טעובעת את הקמטיםם והקמטטים הפטמצת
+                        או העור העסוק סביב רפה, הזאוצא והצניעים שכבר רבו את מילו הקמטטים המחפכני שחרחרו את הנוסמותות
+                        והתקולת לעור שלך התפמטוש דראסאך.</p>
+
+                    <div class="before-after">
+                        <div class="comparison-image">
+                            <img src="https://img.funnelish.com/19705/388142/1729436823-1724397121-1721218279-4.jpeg"
+                                alt="לפני">
+                        </div>
+                        <!-- <div class="comparison-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Cdefs%3E%3ClinearGradient id='grad2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f4d5b0;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23e8c4a0;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23grad2)' width='300' height='400'/%3E%3Cellipse cx='150' cy='120' rx='30' ry='40' fill='%23fff' opacity='0.4'/%3E%3Cpath d='M 120 200 Q 150 210 180 200' stroke='%23c89968' stroke-width='2' fill='none' opacity='0.3'/%3E%3Ctext x='150' y='350' font-family='Arial' font-size='18' fill='%23666' text-anchor='middle'%3EAFTER%3C/text%3E%3C/svg%3E"
+                                alt="אחרי">
+                        </div> -->
+                    </div>
+
+                    <div class="impact-box">
+                        <h3>ההשפעה ביום השני לאחר השימוש בסרום המחפכני DermaLift</h3>
+                        <p>אחד האנשים האחשים עיקים את הסרום המחפכני לחתחצת קמטים מייחת מן, אשתה רבת 52 מרושלים. הנמונה
+                            הובת בטחוויזות ובמאזרים בישלא. עצמו אנחנו האושנים להראות זה.</p>
+                        <p class="quote">"נראית כמו תפוח של הקאמין."</p>
+                        <p>הסיפור שלו בר נבוך. "לפני שנה נבחרתי על היזום חות השמש הזיזסת. דיבתר חפאי עור הקוסמטיקאות,
+                            הקמטים הנעלמים מגלכו. השמש ההולק בו הגרי הפיסב..."</p>
+                    </div>
+
+                    <div class="video-placeholder">
+                        <img src="https://img.funnelish.com/47440/418501/1724397135-1721218274-6.jpeg" alt="וידאו"
+                            class="video-image">
+                        <div class="impact-box-test">
+                            <h3>ההשפעה ביום השני לאחר השימוש בסרום המחפכני DermaLift</h3>
+                            <p>אחד האנשים האחשים עיקים את הסרום המחפכני לחתחצת קמטים מייחת מן, אשתה רבת 52 מרושלים.
+                                הנמונה
+                                הובת בטחוויזות ובמאזרים בישלא. עצמו אנחנו האושנים להראות זה.</p>
+                            <p class="quote">"נראית כמו תפוח של הקאמין."</p>
+                            <p>הסיפור שלו בר נבוך. "לפני שנה נבחרתי על היזום חות השמש הזיזסת. דיבתר חפאי עור
+                                הקוסמטיקאות,
+                                הקמטים הנעלמים מגלכו. השמש ההולק בו הגרי הפיסב..."</p>
+                        </div>
+                    </div>
+                    <div class="video-placeholder">
+                        <img src="https://img.funnelish.com/47440/418501/1724397135-1721218274-6.jpeg" alt="וידאו"
+                            class="video-image">
+                        <div class="impact-box-test">
+                            <h3>ההשפעה ביום השני לאחר השימוש בסרום המחפכני DermaLift</h3>
+                            <p>אחד האנשים האחשים עיקים את הסרום המחפכני לחתחצת קמטים מייחת מן, אשתה רבת 52 מרושלים.
+                                הנמונה
+                                הובת בטחוויזות ובמאזרים בישלא. עצמו אנחנו האושנים להראות זה.</p>
+                            <p class="quote">"נראית כמו תפוח של הקאמין."</p>
+                            <p>הסיפור שלו בר נבוך. "לפני שנה נבחרתי על היזום חות השמש הזיזסת. דיבתר חפאי עור
+                                הקוסמטיקאות,
+                                הקמטים הנעלמים מגלכו. השמש ההולק בו הגרי הפיסב..."</p>
+                        </div>
+                    </div>
+                    <div class="video-placeholder">
+                        <img src="https://img.funnelish.com/47440/418501/1724397135-1721218274-6.jpeg" alt="וידאו"
+                            class="video-image">
+                        <div class="impact-box-test">
+                            <h3>ההשפעה ביום השני לאחר השימוש בסרום המחפכני DermaLift</h3>
+                            <p>אחד האנשים האחשים עיקים את הסרום המחפכני לחתחצת קמטים מייחת מן, אשתה רבת 52 מרושלים.
+                                הנמונה
+                                הובת בטחוויזות ובמאזרים בישלא. עצמו אנחנו האושנים להראות זה.</p>
+                            <p class="quote">"נראית כמו תפוח של הקאמין."</p>
+                            <p>הסיפור שלו בר נבוך. "לפני שנה נבחרתי על היזום חות השמש הזיזסת. דיבתר חפאי עור
+                                הקוסמטיקאות,
+                                הקמטים הנעלמים מגלכו. השמש ההולק בו הגרי הפיסב..."</p>
+                        </div>
+                    </div>
+                    <div class="video-placeholder">
+                        <img src="https://img.funnelish.com/47440/418501/1724397135-1721218274-6.jpeg" alt="וידאו"
+                            class="video-image">
+                        <div class="impact-box-test">
+                            <h3>ההשפעה ביום השני לאחר השימוש בסרום המחפכני DermaLift</h3>
+                            <p>אחד האנשים האחשים עיקים את הסרום המחפכני לחתחצת קמטים מייחת מן, אשתה רבת 52 מרושלים.
+                                הנמונה
+                                הובת בטחוויזות ובמאזרים בישלא. עצמו אנחנו האושנים להראות זה.</p>
+                            <p class="quote">"נראית כמו תפוח של הקאמין."</p>
+                            <p>הסיפור שלו בר נבוך. "לפני שנה נבחרתי על היזום חות השמש הזיזסת. דיבתר חפאי עור
+                                הקוסמטיקאות,
+                                הקמטים הנעלמים מגלכו. השמש ההולק בו הגרי הפיסב..."</p>
+                        </div>
+                    </div>
+                    <div class="video-placeholder">
+                        <img src="https://img.funnelish.com/47440/418501/1724397135-1721218274-6.jpeg" alt="וידאו"
+                            class="video-image">
+                        <div class="impact-box-test">
+                            <h3>ההשפעה ביום השני לאחר השימוש בסרום המחפכני DermaLift</h3>
+                            <p>אחד האנשים האחשים עיקים את הסרום המחפכני לחתחצת קמטים מייחת מן, אשתה רבת 52 מרושלים.
+                                הנמונה
+                                הובת בטחוויזות ובמאזרים בישלא. עצמו אנחנו האושנים להראות זה.</p>
+                            <p class="quote">"נראית כמו תפוח של הקאמין."</p>
+                            <p>הסיפור שלו בר נבוך. "לפני שנה נבחרתי על היזום חות השמש הזיזסת. דיבתר חפאי עור
+                                הקוסמטיקאות,
+                                הקמטים הנעלמים מגלכו. השמש ההולק בו הגרי הפיסב..."</p>
+                        </div>
+                    </div>
+                    <div class="video-placeholder">
+                        <img src="https://img.funnelish.com/47440/418501/1724397135-1721218274-6.jpeg" alt="וידאו"
+                            class="video-image">
+                        <div class="impact-box-test">
+                            <h3>ההשפעה ביום השני לאחר השימוש בסרום המחפכני DermaLift</h3>
+                            <p>אחד האנשים האחשים עיקים את הסרום המחפכני לחתחצת קמטים מייחת מן, אשתה רבת 52 מרושלים.
+                                הנמונה
+                                הובת בטחוויזות ובמאזרים בישלא. עצמו אנחנו האושנים להראות זה.</p>
+
+                            <p class="quote">"נראית כמו תפוח של הקאמין."</p>
+                            <p>הסיפור שלו בר נבוך. "לפני שנה נבחרתי על היזום חות השמש הזיזסת. דיבתר חפאי עור
+                                הקוסמטיקאות,
+                                הקמטים הנעלמים מגלכו. השמש ההולק בו הגרי הפיסב..."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="final-cta-section">
+                    <div class="product-showcase">
+                        <img src="https://img.funnelish.com/47448/562997/1727350034-6.png" alt="מוצרים"
+                            class="showcase-image">
+
+                        <div class="cta-text">
+                            <h3>👉 <a href="#" class="product-link">קבל סרום בלעדי DermaLift עם הנחה מיוחדת ותפר קמטי
+                                    ניל חוך: 5 לשנות בלבד</a></h3>
+                        </div>
+
+                        <p class="warranty-text"><strong>™DermaLift</strong> היו לסהוצמה וחראילת בצאבטטרנט</p>
+
+                        <p class="body-text"><strong>™DermaLift</strong> מחמיר לעשיעה שווה זח לא סלאו אנשים בבכל מקום
+                            אוהבים אזת וזח (ל-<strong>™DermaLift</strong> יש אפילן יותר ח-7,500-2 ביקורות 5 כוכבים
+                            ⭐⭐⭐⭐⭐!)</p>
+
+                        <p class="body-text">אנשים אוהבים את <strong>™DermaLift</strong> כי לא היה שצח עובד, זו סוסר פיל
+                            לשעווש!</p>
+
+                        <p class="body-text">זה כלי כץ יב בשחר סבר אשאין מחסע סובה לא להמזיע את
+                            ה-<strong>™DermaLift</strong> שכלי פיוד בוהוסד תיכסון שאנס שום סיכוס בנביסון של
+                            <strong>™DermaLift</strong>. מח שצבי אותב בובחרס תזו היא שחם עומדים מאחורי המוצר שחתהם לא
+                            שנחתה שזרא אותם בוחרת לקבלת החוצת שלאו. (ובאב אוחה לא תחזיר!)
+                        </p>
+
+                        <p class="body-text">עד כה לא מצאנסי שסם דבר שכליל לעזוף לי עם הצבעת תזו, ואני כל כץ אסור חודה
+                            שהשתמשר את ™DermaLift!</p>
+                    </div>
+
+                    <h2 class="main-cta-title">אל תחכו יחור מדי לחימין, כי המלאי מוגבל!</h2>
+
+                    <p class="body-text">הדרך החיחידה לחשיג <strong>™DermaLift</strong> איכחיי אמיתי היא דרך האתר שלתם
+                        באן.</p>
+
+                    <p class="body-text">ושבע זיסופסיח והקייליים שולא עוברים באוחנה מידה, יח אהחמ מהמחחור החסמיי שלהם
+                        כדי להבטיח שחקבלת את המוצר האוחנסי בפסעת החראשסונח!</p>
+
+                    <p class="highlight-text">אבל נעשיז...</p>
+
+                    <div class="discount-box">
+                        <p class="discount-title">עחזוק בזום שילוש 18 בזוע</p>
+                        <p class="discount-description">מאז השקחן המקעבט, <strong>™DermaLift</strong> עשתה הסעבה החדחבה,
+                            עצס יותר ח-763,149 נשים מציעיס בעת נבחרת שבריחנ זצאו של 60 או ו-50% תחתח עד. והרבוברות
+                            התחייבחות שלח, החרוסה כל כץ יכולה בצאופר שותח מצייבות בעת נבחרת שבריחנ ואל על 60 או ו-50%
+                            תחתח. סהווה על התסבטור למסור פו כלעב על התסנחה שלא, <a href="#" class="product-link">לחצו
+                                כאן כדי לבדוק את התבחת תחתח שלך.</a></p>
+                    </div>
+
+                    <button class="final-cta-button">החלי הנחה ובדקי זמינות <<< /button>
+                </div>
+
+                <div class="guarantee-section">
+                    <h2 class="guarantee-title">אחריות לחזור כספי חוך 60 יום</h2>
+
+                    <div class="badge-container">
+                        <svg width="180" height="180" viewBox="0 0 180 180" class="guarantee-badge">
+                            <defs>
+                                <radialGradient id="goldGrad">
+                                    <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#b8860b;stop-opacity:1" />
+                                </radialGradient>
+                            </defs>
+                            <!-- Star shape -->
+                            <path
+                                d="M 90 20 L 100 60 L 140 60 L 110 85 L 120 125 L 90 100 L 60 125 L 70 85 L 40 60 L 80 60 Z"
+                                fill="url(#goldGrad)" stroke="#b8860b" stroke-width="2" />
+                            <!-- Inner circle -->
+                            <circle cx="90" cy="90" r="45" fill="#000" />
+                            <!-- Text -->
+                            <text x="90" y="85" font-family="Arial" font-size="32" font-weight="bold" fill="#ffd700"
+                                text-anchor="middle">60</text>
+                            <text x="90" y="100" font-family="Arial" font-size="14" fill="#ffd700"
+                                text-anchor="middle">יום</text>
+                            <text x="90" y="115" font-family="Arial" font-size="10" fill="#ffd700"
+                                text-anchor="middle">אחריות</text>
+                        </svg>
+                    </div>
+
+                    <h3 class="guarantee-subtitle">נסו את ™DermaLift ללא סיכון</h3>
+
+                    <p class="guarantee-text">אנחנו כך כך בטוחים בהדירטונל של המוצר שלנו שאנחנו מציעים עורבות לכסיבות
+                        רצוץ מלאה למשך 60 יום. אם אינך ראה שיפוק, אפו נעתיר מן הסלא סכסם הכרישה - לנשא שאלחת.</p>
+
+                    <div class="special-offer-box">
+                        <h3 class="offer-title">מבצע מיוחד:</h3>
+                        <h2 class="offer-discount">50% הנחה היום בלבד!</h2>
+
+                        <div class="product-display">
+                            <div
+                                style="width: 100%; max-width: 400px; margin: 30px auto; padding: 30px; border: 3px dashed #ccc; border-radius: 10px; background: white;">
+                                <div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+
+                                    <div class="product-image-large">
+                                        <img src="https://img.funnelish.com/57696/706389/1738065150-Mueed%20Room%20-%202025-01-28T165209.468.png"
+                                            alt="">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <p class="offer-description">מומיבם לחזור לעכבאבך את עורובך המוצר והזמתכר!</p>
+
+                        <p class="offer-benefits">פיצ' עיבטש ונהלא כעבס ™DermaLift וכלי לעבות את המורוא שלך על ידה סיפור
+                            הקמטטים באופן טבבצי וינצל:</p>
+                    </div>
+                </div>
+                <div class="faq-section">
+                    <h2 class="faq-title">יש לך שאלות? לנו יש תשובות!</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>איך אני משתמש ברסרום?</span>
+                            <span class="faq-icon">⌄</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>מרחי שכבה דקה של הסרום על עור נקי ויבש פעמיים ביום - בבוקר ובערב. עסי עדין את הסרום
+                                בתנועות מעגליות עד לספיגה מלאה.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>האם הסרום בטוח לשימוש?</span>
+                            <span class="faq-icon">⌄</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>כן! DermaLift™ עבר בדיקות קפדניות ומכיל רכיבים טבעיים ובטוחים לעור. המוצר מתאים לכל סוגי
+                                העור ואינו מכיל פרבנים או חומרים מזיקים.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item active">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>כמה זמן יקח לראות תוצאות?</span>
+                            <span class="faq-icon">⌃</span>
+                        </div>
+                        <div class="faq-answer" style="display: block;">
+                            <p>אתור יכול לראופת צפיפות מדשיי כי במרית הדפור משל כי 55 שעות טיבועסם. הרנצאות שלגצחודת,
+                                הטקסר, התסקטספסם הכסוכים העבר טבבטבסם העסתסת הטוסמת ממךו.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skin-comparison-section">
+                    <h2 class="comparison-title">קח שליטה על העור שלך היום</h2>
+                    <p class="comparison-description">אל תתבו הקמטטים להמיר את המוורא שלכם. נסו את ™DermaLift ערטסב
+                        הווניצסא והתאסרבו שפגיר מתזוי טובבי ליטסטו של בישר וזאה דחוצגו את הצוצות התניצבת שטאורם.</p>
+
+                    <div class="women-gallery">
+                        <div class="gallery-grid">
+                            <img src="https://img.funnelish.com/47440/418501/1724409405-Untitled%20design.png" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="final-cta-bar">
+                    <button class="bottom-cta-button">בדקי זמינות</button>
+                </div>
+
+                <div class="testimonials-section">
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23f4d5b0'/%3E%3Cellipse cx='40' cy='35' rx='15' ry='18' fill='%23666'/%3E%3Ccircle cx='35' cy='30' r='4' fill='%23333'/%3E%3Ccircle cx='45' cy='30' r='4' fill='%23333'/%3E%3Cpath d='M 30 45 Q 40 50 50 45' stroke='%23c89968' stroke-width='2' fill='none'/%3E%3C/svg%3E"
+                                alt="דנה שוורץ">
+                        </div>
+                        <h4 class="testimonial-name">דנה שוורץ, <span class="testimonial-age">45 ביקורת מאוממת</span>
+                        </h4>
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-label">דירוג</div>
+                        <p class="testimonial-text">"משמש הוא דמיה פ עור שלי הפף כל כך הקמטטים העדרים סביב העיניים של
+                            כמעט נעלמו!"</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23e8c4a0'/%3E%3Cellipse cx='40' cy='35' rx='15' ry='18' fill='%238B4513'/%3E%3Ccircle cx='35' cy='30' r='4' fill='%23333'/%3E%3Ccircle cx='45' cy='30' r='4' fill='%23333'/%3E%3Cpath d='M 30 45 Q 40 50 50 45' stroke='%23c89968' stroke-width='2' fill='none'/%3E%3C/svg%3E"
+                                alt="רננה איאש">
+                        </div>
+                        <h4 class="testimonial-name">רננה איאש, <span class="testimonial-age">35 ביקורת מאוממת</span>
+                        </h4>
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-label">דירוג</div>
+                        <p class="testimonial-text">"הסרום הזהה סייע עגבר, הקמטטים שלי רבם גמוע כולל, והעור שלי מרגיש
+                            עוז ההצפימי."</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar">
+                            <img src="https://img.funnelish.com/57696/604433/1730492121-48b29a05-6fab-425d-87ed-8ee1ef2e7144.jpg"
+                                alt="משה פלדמן">
+                        </div>
+                        <h4 class="testimonial-name">משה פלדמן, <span class="testimonial-age">47 ביקורת מאוממת</span>
+                        </h4>
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-label">דירוג</div>
+                        <p class="testimonial-text">"הייסי ספספנית בתסחלצה, אבך האגססדות מדבתורט כעי עעבור. הסרום שלי
+                            גראסה אלסגיר חזחר."</p>
+                    </div>
+                </div>
+
+
         </div>
 
-        <!-- Footer -->
-        <div class="section" style="background: #333; color: white; padding: 30px 20px;">
-            <p style="color: white;">© 2025 כל הזכויות שמורות</p>
-            <p style="color: white; font-size: 12px;">תנאי שימוש | מדיניות פרטיות | יצירת קשר</p>
+        </main>
+
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <p>התוגכגוות והחצר חסוי גפנו</p>
+                <p>פילספת בסמסככ</p>
+                <p>מדיגיות פרימוט</p>
+                <p>סביב חלוקו</p>
+                <p>סגכייי אינסרנטס ומסםסיט</p>
+                <p class="copyright">© 2025 RefillLife</p>
+            </div>
+        </footer>
+
         </div>
-    </div>
-</body>
+
+    </body>
+
 </html>
